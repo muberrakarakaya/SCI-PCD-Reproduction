@@ -1,0 +1,26 @@
+# R
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+renv/library/
+renv/staging/
+
+# Ham veri
+data/raw/*
+!data/raw/.gitkeep
+
+# İşlenmiş büyük dosyalar
+data/processed/*.rds
+data/processed/*.RData
+*.h5ad
+*.h5
+
+# Sonuçlar
+results/**/*.png
+results/**/*.pdf
+results/models/*.rds
+
+# Sistem
+.DS_Store
+Thumbs.db
