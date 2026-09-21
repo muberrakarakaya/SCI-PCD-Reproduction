@@ -1,0 +1,20 @@
+Karakteristik genler: Ctsd, Abca1, Cst7, Ctsb, Cybb 
+
+TF sayisi: 18 
+miRNA sayisi: 9 
+Toplam iliski: 48 
+
+Duzzenleyici ag gorsellestiriliyor...
+null device 
+          1 
+
+=== OZET ===
+Ctsd  : 7 TF + 4 miRNA = 11 duzenleyici
+Abca1 : 7 TF + 4 miRNA = 11 duzenleyici
+Cst7  : 5 TF + 3 miRNA = 8 duzenleyici
+Ctsb  : 5 TF + 4 miRNA = 9 duzenleyici
+Cybb  : 6 TF + 3 miRNA = 9 duzenleyici
+
+Kaydedildi:
+  -> results/tables/regulatory_network.csv
+  -> results/figures/regulatory_network.png

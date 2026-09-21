@@ -1,0 +1,6 @@
+"gene","control_level","sci_level","localization","cell_type"
+"Ctsd","Low","High","Lysosome","Neuron+Microglia"
+"Abca1","Low","High","Membrane","Astrocyte+Neuron"
+"Cst7","Low","High","Cytoplasm","Microglia"
+"Ctsb","Low","High","Lysosome","Neuron+Microglia"
+"Cybb","Low","High","Membrane","Microglia"

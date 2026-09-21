@@ -1,0 +1,22 @@
+   gene control_level sci_level localization        cell_type
+1  Ctsd           Low      High     Lysosome Neuron+Microglia
+2 Abca1           Low      High     Membrane Astrocyte+Neuron
+3  Cst7           Low      High    Cytoplasm        Microglia
+4  Ctsb           Low      High     Lysosome Neuron+Microglia
+5  Cybb           Low      High     Membrane        Microglia
+
+=== Ifade Testleri ===
+Ctsd  : control=10.45, sci=11.68, p=0.0000 ***
+Abca1 : control=6.37, sci=7.49, p=0.0000 ***
+Cst7  : control=3.06, sci=5.86, p=0.0002 ***
+Ctsb  : control=8.62, sci=9.50, p=0.0000 ***
+Cybb  : control=4.53, sci=5.73, p=0.0001 ***
+Uyarı mesajları:
+In wilcox.test.default(ctrl, sci) : cannot compute exact p-value with ties
+
+Kaydedildi:
+  -> results/tables/if_expected.csv
+  -> results/figures/if_expression_plot.png
+
+NOT: Gercek immünofloresan goruntuleri icin lab deneyi gereklidir.
+Bu script, makalenin deneysel dogrulamasini sayisal olarak ozetler.
