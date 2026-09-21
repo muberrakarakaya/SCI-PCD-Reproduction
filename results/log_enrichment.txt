@@ -1,0 +1,51 @@
+Uyarı mesajları:
+1: package ‘clusterProfiler’ was built under R version 4.5.3 
+2: package ‘S4Vectors’ was built under R version 4.5.3 
+PCD kesisim genleri yukleniyor...
+Toplam gen: 18 
+Entrez ID donusumu...
+'select()' returned 1:1 mapping between keys and columns
+Donusturulen gen sayisi: 18 
+
+GO zenginlestirme...
+GO-BP: 320 terim
+GO-MF: 58 terim
+GO-CC: 24 terim
+
+KEGG zenginlestirme...
+Reading KEGG annotation online: "https://rest.kegg.jp/link/mmu/pathway"...
+Reading KEGG annotation online: "https://rest.kegg.jp/list/pathway/mmu"...
+KEGG: 32 yolak
+
+Gorseller olusturuluyor...
+
+=== En Anlamli GO-BP Terimleri ===
+                                                    Description     p.adjust
+GO:0045730                                    respiratory burst 1.286046e-08
+GO:0042554                          superoxide anion generation 6.028340e-08
+GO:0050727                  regulation of inflammatory response 6.028340e-08
+GO:0050729         positive regulation of inflammatory response 3.133063e-07
+GO:0006801                         superoxide metabolic process 3.133063e-07
+GO:0070269                     pyroptotic inflammatory response 9.046214e-06
+GO:0061082                myeloid leukocyte cytokine production 9.559585e-06
+GO:0032731 positive regulation of interleukin-1 beta production 9.560646e-06
+GO:1903409         reactive oxygen species biosynthetic process 1.526748e-05
+GO:0032732      positive regulation of interleukin-1 production 1.526748e-05
+
+=== En Anlamli KEGG Yolaklari ===
+                                     Description     p.adjust
+mmu05417               Lipid and atherosclerosis 7.765412e-12
+mmu04210                               Apoptosis 2.179386e-08
+mmu04613 Neutrophil extracellular trap formation 2.429401e-07
+mmu04621     NOD-like receptor signaling pathway 2.429401e-07
+mmu05140                           Leishmaniasis 7.182170e-07
+mmu04145                            Phagocytosis 2.023596e-06
+mmu05415                 Diabetic cardiomyopathy 5.294795e-06
+mmu04670    Leukocyte transendothelial migration 6.482617e-06
+mmu04380              Osteoclast differentiation 9.645953e-06
+mmu05418  Fluid shear stress and atherosclerosis 1.580703e-05
+
+Kaydedildi:
+  -> results/tables/go_bp.csv, go_mf.csv, go_cc.csv
+  -> results/tables/kegg.csv
+  -> results/figures/go_bp_dotplot.png vb.
