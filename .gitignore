@@ -23,3 +23,6 @@ data/processed/*.rds
 # Sistem
 .DS_Store
 Thumbs.db
+# Log files (auto-generated, not tracked)
+results/log_*.txt
+results/session_info*.txt

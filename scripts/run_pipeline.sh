@@ -25,7 +25,7 @@ STEPS=(
 
 for step in "${STEPS[@]}"; do
   echo "▶ Adım: $step"
-  if Rscript "R/$step" 2>&1 | tee "results/log_${step%.R}.txt"; then
+if Rscript "R/$step" 2>&1; then
     echo "✅ $step tamamlandı"
   else
     echo "❌ $step başarısız"
