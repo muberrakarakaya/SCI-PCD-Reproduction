@@ -1,0 +1,43 @@
+Uyarı mesajları:
+package ‘GSVA’ was built under R version 4.5.3 
+Platform annotation yukleniyor...
+Toplam probe-sembol eslesmesi: 39666 
+DEG tablosu yukleniyor...
+Up sembol sayisi  : 424 
+Down sembol sayisi: 7 
+
+PCD gen listesi hazirlaniyor...
+Toplam PCD geni: 68 
+
+=== Kesisim Sonuclari ===
+DEG up ∩ PCD  : 18 gen
+    Ctsz, Tnfrsf1a, Ctsb, Ncf2, Cyba, Casp1, Pycard, Ncf4, Abca1, Ncf1, Ctsd, Casp8, Cst7, Cybb, Ctsh, Ctsc, Casp4, Hmox1 
+DEG down ∩ PCD: 0 gen
+     
+
+Makale hedefi: 22 up, 0 down
+
+GSVA hazirligi...
+Sembol ekspresyon matrisi: 21815 x 42 
+Ekspresyonda bulunan PCD geni: 63 
+GSVA skorlamasi...
+
+=== GSVA Skor Ozeti ===
+$Control
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+-0.5703 -0.4990 -0.2617 -0.3142 -0.2029  0.0162 
+
+$SCI
+    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+-0.32283  0.01347  0.23646  0.21222  0.42765  0.50816 
+
+
+Wilcoxon p-value: 2.498e-08 
+null device 
+          1 
+
+Kaydedildi:
+  -> results/tables/pcd_intersect_up.csv
+  -> results/tables/pcd_intersect_down.csv
+  -> results/tables/gsva_pcd_scores.csv
+  -> results/figures/gsva_pcd_boxplot.png
