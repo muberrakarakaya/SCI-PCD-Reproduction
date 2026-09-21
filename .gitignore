@@ -5,21 +5,20 @@
 .Ruserdata
 renv/library/
 renv/staging/
+renv/
 
-# Ham veri
+# Ham veri (GEO'dan indirilen büyük dosyalar)
 data/raw/*
 !data/raw/.gitkeep
 
-# İşlenmiş büyük dosyalar
+# İşlenmiş büyük dosyalar (.rds)
 data/processed/*.rds
-data/processed/*.RData
+
+# Büyük sonuç dosyaları
 *.h5ad
 *.h5
-
-# Sonuçlar
-results/**/*.png
-results/**/*.pdf
-results/models/*.rds
+*.tar
+*.tar.gz
 
 # Sistem
 .DS_Store
