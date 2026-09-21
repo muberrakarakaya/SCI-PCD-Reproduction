@@ -1,0 +1,58 @@
+Uyarı mesajları:
+package ‘GSVA’ was built under R version 4.5.3 
+Veri yukleniyor...
+Kullanilabilir immun hucre tipi: 14 
+ssGSEA skorlamasi...
+Skor matrisi: 14 x 42 
+immune_df boyutu: 42 x 16 
+Sutunlar: sample, group, M0_Macrophage, M1_Macrophage, M2_Macrophage, Neutrophil, Plasma_Cell, B_Cell, T_Cell, Treg, NK_Cell, Dendritic_Cell, Microglia, Astrocyte, CD4_Naive, CD8_Naive 
+
+=== Wilcoxon Testleri ===
+        cell_type      p_value     control          sci
+10 Dendritic_Cell 3.235859e-06 -0.17468528 -0.074102191
+1   M0_Macrophage 6.869069e-05  0.24116589  0.374039232
+2   M1_Macrophage 2.172765e-04 -0.22374202 -0.115810373
+12      Astrocyte 1.052350e-03  0.54231665  0.546810600
+11      Microglia 5.334446e-03  0.24667452  0.314931540
+5     Plasma_Cell 6.899425e-03 -0.22868703 -0.270101837
+3   M2_Macrophage 3.369275e-02 -0.07170399  0.006437539
+14      CD8_Naive 1.521173e-01 -0.28034429 -0.295824702
+13      CD4_Naive 2.313265e-01 -0.32204406 -0.344206069
+6          B_Cell 2.744087e-01 -0.33006848 -0.350845740
+8            Treg 3.100273e-01 -0.31104479 -0.336748585
+7          T_Cell 5.299371e-01 -0.36073982 -0.368955138
+4      Neutrophil 5.816356e-01  0.31124617  0.317079114
+9         NK_Cell 9.897883e-01 -0.26615540 -0.276706201
+
+Gorseller olusturuluyor...
+
+Korelasyon hesaplaniyor...
+
+Korelasyon matrisi kaydedildi.
+      M0_Macrophage M1_Macrophage M2_Macrophage Neutrophil Plasma_Cell B_Cell
+Ctsd          0.936         0.097         0.525     -0.068      -0.667 -0.089
+Abca1         0.796         0.056         0.311     -0.087      -0.492 -0.145
+Cst7          0.836        -0.009         0.439      0.006      -0.571 -0.109
+Ctsb          0.912         0.243         0.505      0.046      -0.596 -0.033
+Cybb          0.791         0.077         0.335      0.210      -0.479 -0.001
+      T_Cell   Treg NK_Cell Dendritic_Cell Microglia Astrocyte CD4_Naive
+Ctsd  -0.266 -0.100   0.061          0.732     0.708     0.594    -0.351
+Abca1 -0.185 -0.082   0.105          0.682     0.816     0.863    -0.344
+Cst7  -0.121  0.044   0.042          0.812     0.732     0.695    -0.301
+Ctsb  -0.267 -0.152   0.076          0.680     0.665     0.635    -0.290
+Cybb  -0.020  0.038   0.025          0.767     0.742     0.714    -0.228
+      CD8_Naive
+Ctsd     -0.496
+Abca1    -0.452
+Cst7     -0.438
+Ctsb     -0.390
+Cybb     -0.302
+null device 
+          1 
+
+Kaydedildi:
+  -> results/tables/immune_tests.csv
+  -> results/tables/immune_scores.csv
+  -> results/tables/immune_correlation.csv
+  -> results/figures/immune_boxplot.png
+  -> results/figures/immune_correlation_heatmap.png
