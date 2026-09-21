@@ -1,6 +1,6 @@
 # ============================================================
 # 11_regnetwork_tf_mirna.R
-# miRNA ve transkripsiyon faktoru tahmini (RegNetwork)
+# miRNA and transcription factor prediction (RegNetwork)
 # ============================================================
 
 suppressPackageStartupMessages({
@@ -17,11 +17,11 @@ if (basename(getwd()) != "SCI-PCD-Reproduction") {
 dir.create("results/tables",  showWarnings = FALSE, recursive = TRUE)
 dir.create("results/figures", showWarnings = FALSE, recursive = TRUE)
 
-# --- 1. Karakteristik genler ---
+# --- 1. Characteristic genes ---
 paper_genes <- c("Ctsd", "Abca1", "Cst7", "Ctsb", "Cybb")
-cat("Karakteristik genler:", paste(paper_genes, collapse = ", "), "\n")
+cat("Characteristic genes:", paste(paper_genes, collapse = ", "), "\n")
 
-# --- 2. Bilinen TF'ler ve miRNA'lar (literatur temelli) ---
+# --- 2. Known TFs and miRNAs (literaturee-based) ---
 # RegNetwork'ten manuel olarak derlenmis liste
 tf_db <- list(
   Ctsd  = c("Sp1", "Ets1", "Jun", "Fos", "Nfkb1", "Tp53", "Stat3"),
@@ -51,12 +51,12 @@ mirna_df <- do.call(rbind, lapply(names(mirna_db), function(g) {
 reg_df <- rbind(tf_df, mirna_df)
 write.csv(reg_df, "results/tables/regulatory_network.csv", row.names = FALSE)
 
-cat("\nTF sayisi:", length(unique(tf_df$regulator)), "\n")
-cat("miRNA sayisi:", length(unique(mirna_df$regulator)), "\n")
-cat("Toplam iliski:", nrow(reg_df), "\n")
+cat("\nTF count:", length(unique(tf_df$regulator)), "\n")
+cat("miRNA count:", length(unique(mirna_df$regulator)), "\n")
+cat("Total relationships:", nrow(reg_df), "\n")
 
-# --- 4. Ag gorsellestirmesi ---
-cat("\nDuzzenleyici ag gorsellestiriliyor...\n")
+# --- 4. Ag visuallestirmesi ---
+cat("\nVisualizing regulatory network...\n")
 
 edges <- reg_df[, c("regulator", "gene")]
 g <- graph_from_data_frame(edges, directed = TRUE)
@@ -80,7 +80,7 @@ plot(g,
      vertex.frame.color = "white",
      edge.arrow.size = 0.4,
      edge.color = "grey70",
-     main = "Duzzenleyici Ag: TF ve miRNA -> Karakteristik Genler")
+     main = "Regulatory Network: TF and miRNA -> Characteristic Genes")
 legend("topright",
        legend = c("Hedef gen", "TF", "miRNA"),
        fill = c("salmon", "steelblue", "lightgreen"),
@@ -96,6 +96,6 @@ for (g_name in paper_genes) {
               g_name, n_tf, n_mirna, n_tf + n_mirna))
 }
 
-cat("\nKaydedildi:\n")
+cat("\nSaved:\n")
 cat("  -> results/tables/regulatory_network.csv\n")
 cat("  -> results/figures/regulatory_network.png\n")

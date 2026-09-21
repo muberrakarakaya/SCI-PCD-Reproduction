@@ -1,6 +1,6 @@
 # ============================================================
 # 06_enrichment_go_kegg.R
-# GO ve KEGG zenginlestirme analizi
+# GO and KEGG enrichment analysis
 # ============================================================
 
 suppressPackageStartupMessages({
@@ -18,10 +18,10 @@ if (basename(getwd()) != "SCI-PCD-Reproduction") {
 dir.create("results/tables",  showWarnings = FALSE, recursive = TRUE)
 dir.create("results/figures", showWarnings = FALSE, recursive = TRUE)
 
-# --- 1. PCD kesisim genlerini yukle ---
-cat("PCD kesisim genleri yukleniyor...\n")
+# --- 1. PCD kesisim genesni load ---
+cat("Loading PCD intersection genes...\n")
 pcd_up <- read.csv("results/tables/pcd_intersect_up.csv")$gene
-cat("Toplam gen:", length(pcd_up), "\n")
+cat("Total genes:", length(pcd_up), "\n")
 
 # --- 2. Sembol -> Entrez ID donusumu ---
 cat("Entrez ID donusumu...\n")
@@ -29,7 +29,7 @@ entrez <- bitr(pcd_up,
                fromType = "SYMBOL",
                toType   = "ENTREZID",
                OrgDb    = org.Mm.eg.db)
-cat("Donusturulen gen sayisi:", nrow(entrez), "\n")
+cat("Converted gene count:", nrow(entrez), "\n")
 
 # --- 3. GO zenginlestirme (BP, MF, CC) ---
 cat("\nGO zenginlestirme...\n")
@@ -72,10 +72,10 @@ if (!is.null(ekegg) && nrow(as.data.frame(ekegg)) > 0) {
   ekegg <- setReadable(ekegg, OrgDb = org.Mm.eg.db, keyType = "ENTREZID")
   cat("KEGG:", nrow(as.data.frame(ekegg)), "yolak\n")
 } else {
-  cat("KEGG: sonuc yok\n")
+  cat("KEGG: result yok\n")
 }
 
-# --- 5. Sonuclari kaydet ---
+# --- 5. Save results ---
 write.csv(as.data.frame(ego_bp), "results/tables/go_bp.csv",  row.names = FALSE)
 write.csv(as.data.frame(ego_mf), "results/tables/go_mf.csv",  row.names = FALSE)
 write.csv(as.data.frame(ego_cc), "results/tables/go_cc.csv",  row.names = FALSE)
@@ -83,8 +83,8 @@ if (exists("ekegg") && !is.null(ekegg)) {
   write.csv(as.data.frame(ekegg), "results/tables/kegg.csv", row.names = FALSE)
 }
 
-# --- 6. Dotplot gorselleri ---
-cat("\nGorseller olusturuluyor...\n")
+# --- 6. Dotplot visualleri ---
+cat("\nGenerating figures...\n")
 
 # GO-BP
 if (nrow(as.data.frame(ego_bp)) > 0) {
@@ -123,17 +123,17 @@ if (exists("ekegg") && !is.null(ekegg) && nrow(as.data.frame(ekegg)) > 0) {
 }
 
 # --- 7. Ozet ---
-cat("\n=== En Anlamli GO-BP Terimleri ===\n")
+cat("\n=== Most Significant GO-BP Terms ===\n")
 if (nrow(as.data.frame(ego_bp)) > 0) {
   print(head(as.data.frame(ego_bp)[, c("Description", "p.adjust")], 10))
 }
 
-cat("\n=== En Anlamli KEGG Yolaklari ===\n")
+cat("\n=== Most Significant KEGG Pathways ===\n")
 if (exists("ekegg") && !is.null(ekegg) && nrow(as.data.frame(ekegg)) > 0) {
   print(head(as.data.frame(ekegg)[, c("Description", "p.adjust")], 10))
 }
 
-cat("\nKaydedildi:\n")
+cat("\nSaved:\n")
 cat("  -> results/tables/go_bp.csv, go_mf.csv, go_cc.csv\n")
 cat("  -> results/tables/kegg.csv\n")
 cat("  -> results/figures/go_bp_dotplot.png vb.\n")

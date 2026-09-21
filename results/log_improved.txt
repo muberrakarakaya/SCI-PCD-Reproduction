@@ -1,7 +1,7 @@
-=== Korelasyon Heatmap (iyilestirilmis) ===
+=== Correlation Heatmap (improved) ===
 null device 
           1 
-   Fig10b: Karakteristik genler + top korele
+   Fig10b: Characteristic genes + top correlated
 null device 
           1 
 === Lasso CV (iyilestirilmis) ===
@@ -16,11 +16,11 @@ null device
           1 
 
 === TAMAMLANDI ===
-Yeni figurler:
-  -> Fig10_Correlation_Heatmap_v2.png (gen isimleri ile)
-  -> Fig10b_Focus_Correlation.png (5 gen + korele)
-  -> Fig8A_LassoCV_v2.png (duzeltilmis)
-  -> Fig8A_LassoCoef.png (yeni)
-  -> Fig8B_RF_Importance_v2.png (tum genler)
-  -> Fig5_Venn_v2.png (profesyonel)
-  -> Fig8C_Venn_v2.png (profesyonel)
+Yeni figures:
+  -> Fig10_Correlation_Heatmap_v2.png (with gene names)
+  -> Fig10b_Focus_Correlation.png (5 gen + correlated)
+  -> Fig8A_LassoCV_v2.png (improved)
+  -> Fig8A_LassoCoef.png (new)
+  -> Fig8B_RF_Importance_v2.png (all genes)
+  -> Fig5_Venn_v2.png (professional)
+  -> Fig8C_Venn_v2.png (professional)

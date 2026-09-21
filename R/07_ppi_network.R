@@ -1,6 +1,6 @@
 # ============================================================
 # 07_ppi_network.R
-# STRING protein-protein etkilesim agi
+# STRING protein-protein interaction agi
 # ============================================================
 
 suppressPackageStartupMessages({
@@ -17,16 +17,16 @@ if (basename(getwd()) != "SCI-PCD-Reproduction") {
 dir.create("results/tables",  showWarnings = FALSE, recursive = TRUE)
 dir.create("results/figures", showWarnings = FALSE, recursive = TRUE)
 
-# --- 1. PCD kesisim genlerini yukle ---
-cat("PCD kesisim genleri yukleniyor...\n")
+# --- 1. PCD kesisim genesni load ---
+cat("Loading PCD intersection genes...\n")
 pcd_genes <- read.csv("results/tables/pcd_intersect_up.csv")$gene
-cat("Toplam gen:", length(pcd_genes), "\n")
+cat("Total genes:", length(pcd_genes), "\n")
 
-# --- 2. STRING veritabani icin URL olustur ---
-# STRING API'den tab-delimited network indir
-cat("STRING veritabani sorgulaniyor...\n")
+# --- 2. Build URL for STRING database ---
+# Download tab-delimited network from STRING API
+cat("Querying STRING database...\n")
 
-# STRING identifier: mouse sembolleri direkt kullanilabilir
+# STRING identifier: mouse symbols can be used directly
 genes_str <- paste(pcd_genes, collapse = "%0d")
 
 string_url <- paste0(
@@ -36,35 +36,35 @@ string_url <- paste0(
   "&required_score=400"  # medium confidence
 )
 
-# --- 3. Ag verisini indir ---
+# --- 3. Download network data ---
 tmp_file <- tempfile(fileext = ".tsv")
 tryCatch({
   download.file(string_url, tmp_file, quiet = TRUE, method = "curl")
   ppi_data <- read.delim(tmp_file, stringsAsFactors = FALSE)
   
-  cat("PPI etkilesim sayisi:", nrow(ppi_data), "\n")
+  cat("PPI interaction count:", nrow(ppi_data), "\n")
   cat("Kolonlar:", paste(colnames(ppi_data), collapse = ", "), "\n")
 }, error = function(e) {
-  cat("HATA: STRING indirilemedi:", conditionMessage(e), "\n")
-  cat("Manuel cozum: https://string-db.org/ adresinden genleri yukleyin\n")
+  cat("ERROR: Failed to download STRING:", conditionMessage(e), "\n")
+  cat("Manuel cozum: https://string-db.org/ adresinden genes loadyin\n")
   quit(status = 1)
 })
 
 # --- 4. Etkilesim tablosunu kaydet ---
 write.csv(ppi_data, "results/tables/ppi_interactions.csv", row.names = FALSE)
 
-# --- 5. Ag gorsellestirmesi ---
-cat("PPI agi gorsellestiriliyor...\n")
+# --- 5. Ag visuallestirmesi ---
+cat("PPI agi being visualized...\n")
 
 if (nrow(ppi_data) > 0) {
-  # igraph objesi olustur
+  # Create igraph object
   edges <- ppi_data[, c("preferredName_A", "preferredName_B")]
   g <- graph_from_data_frame(edges, directed = FALSE)
   
-  # Dugum derecesi
+  # Dugum degreesi
   deg <- degree(g)
-  cat("Ortalama derece:", round(mean(deg), 2), "\n")
-  cat("En yuksek derece (hub):\n")
+  cat("Ortalama degree:", round(mean(deg), 2), "\n")
+  cat("Highest degree (hubs):\n")
   print(sort(deg, decreasing = TRUE)[1:5])
   
   # Ag ozellikleri
@@ -83,7 +83,7 @@ if (nrow(ppi_data) > 0) {
        edge.color = "grey60")
   dev.off()
   
-  # Hub genleri kaydet
+  # Hub genes kaydet
   hub_df <- data.frame(
     gene   = names(deg),
     degree = as.numeric(deg)
@@ -91,15 +91,15 @@ if (nrow(ppi_data) > 0) {
   hub_df <- hub_df[order(-hub_df$degree), ]
   write.csv(hub_df, "results/tables/ppi_degree.csv", row.names = FALSE)
   
-  cat("\n=== En yuksek derece (top 10) ===\n")
+  cat("\n=== Highest degree (top 10) ===\n")
   print(head(hub_df, 10))
   
-  # Yuksek dereceli genleri vurgula
-  cat("\nHub genler (derece > 5):\n")
+  # Yuksek degreeli genes vurgula
+  cat("\nHub genler (degree > 5):\n")
   print(hub_df$gene[hub_df$degree > 5])
 }
 
-cat("\nKaydedildi:\n")
+cat("\nSaved:\n")
 cat("  -> results/tables/ppi_interactions.csv\n")
 cat("  -> results/tables/ppi_degree.csv\n")
 cat("  -> results/figures/ppi_network.png\n")

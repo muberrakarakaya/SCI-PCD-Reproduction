@@ -1,6 +1,6 @@
 # ============================================================
 # 13_publication_figures.R
-# Yayin kalitesinde figurler (300 DPI)
+# Yayin kalitesinde figures (300 DPI)
 # ============================================================
 
 suppressPackageStartupMessages({
@@ -27,16 +27,16 @@ OUT <- "results/publication"
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 
 # ============================================================
-# Veri yukleme
+# Veri loadme
 # ============================================================
-cat("Veri yukleniyor...\n")
+cat("Loading data...\n")
 expr_combat <- readRDS("data/processed/expr_combat.rds")
 expr_sym    <- readRDS("data/processed/expr_symbols.rds")
 meta        <- readRDS("data/processed/meta_bulk.rds")
 deg_all     <- read.csv("results/tables/deg_all.csv", row.names = 1)
 pcd_up      <- read.csv("results/tables/pcd_intersect_up.csv")$gene
 
-# DEG sembol tablosu
+# DEG symbol tablosu
 deg_up_sym <- read.csv("results/tables/deg_up_symbols.csv", row.names = 1)
 deg_up_symbols <- unique(na.omit(deg_up_sym$symbol))
 
@@ -73,11 +73,11 @@ deg_all$color <- "NS"
 deg_all$color[deg_all$adj.P.Val < 0.05 & deg_all$logFC >  1] <- "Up"
 deg_all$color[deg_all$adj.P.Val < 0.05 & deg_all$logFC < -1] <- "Down"
 
-# 5 karakteristik geni etiketle
+# 5 characteristic geni etiketle
 paper_genes <- c("Ctsd", "Abca1", "Cst7", "Ctsb", "Cybb")
 probe_map <- readRDS("data/processed/expr_symbols.rds")
 deg_all$symbol <- NA
-# expr_symbols kullanarak sembol ekle (yaklasik)
+# Add symbols using expr_symbols (approximate)
 
 top_up   <- head(deg_all[order(-deg_all$logFC), ], 10)
 top_down <- head(deg_all[order(deg_all$logFC), ], 5)
@@ -170,9 +170,9 @@ draw.pairwise.venn(
 dev.off()
 
 # ============================================================
-# FIGURE 6: PCD kesisim genleri heatmap + boxplot
+# FIGURE 6: PCD kesisim genes heatmap + boxplot
 # ============================================================
-cat("\n=== Fig6: PCD kesisim genleri ===\n")
+cat("\n=== Fig6: PCD kesisim genes ===\n")
 
 target_in_sym <- intersect(pcd_up, rownames(expr_sym))
 cat("   Islenecek gen:", length(target_in_sym), "\n")
@@ -224,9 +224,9 @@ if (length(target_in_sym) > 0) {
 }
 
 # ============================================================
-# FIGURE 8: ML figurleri
+# FIGURE 8: ML figuresi
 # ============================================================
-cat("\n=== Fig8: ML figurleri ===\n")
+cat("\n=== Fig8: ML figuresi ===\n")
 
 X <- t(expr_sym[target_in_sym, ])
 y <- factor(meta$group, levels = c("Control", "SCI"))
@@ -280,7 +280,7 @@ draw.pairwise.venn(
 )
 dev.off()
 
-# 8D: ROC egrisi (IYILESTIRILMIS)
+# 8D: ROC egrisi (IMPROVED)
 paper_final <- c("Ctsd", "Abca1", "Cst7", "Ctsb", "Cybb")
 paper_final <- intersect(paper_final, colnames(X))
 
@@ -373,9 +373,9 @@ ggsave(file.path(OUT, "Fig9B_Immune_Correlation.png"), p9b,
        width = 11, height = 4, dpi = 300)
 
 # ============================================================
-# FIGURE 10: Korelasyon heatmap (IYILESTIRILMIS)
+# FIGURE 10: Correlation heatmap (IMPROVED)
 # ============================================================
-cat("\n=== Fig10: Korelasyon heatmap ===\n")
+cat("\n=== Fig10: Correlation heatmap ===\n")
 
 top50 <- read.csv("results/tables/top50_correlated.csv")$gene
 top50 <- intersect(top50, rownames(expr_sym))
@@ -433,5 +433,5 @@ for (f in gsea_files) {
 # ============================================================
 cat("\n=== TAMAMLANDI ===\n")
 n_fig <- length(list.files(OUT, pattern = "\\.png$"))
-cat("Toplam figur:", n_fig, "\n")
+cat("Total figures:", n_fig, "\n")
 cat("Konum       :", OUT, "\n")

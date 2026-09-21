@@ -16,4 +16,4 @@ for (p in cran_pkgs) {
   if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
 }
 
-message("Setup tamamlandi.")# R/00_setup.R
+message("Setup completed.")# R/00_setup.R

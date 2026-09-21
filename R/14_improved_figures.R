@@ -1,6 +1,6 @@
 # ============================================================
 # 14_improved_figures.R
-# Iyilestirilmis figurler: Korelasyon, Lasso, RF, Venn
+# Improved figures: Correlation, Lasso, RF, Venn
 # ============================================================
 
 suppressPackageStartupMessages({
@@ -28,14 +28,14 @@ meta     <- readRDS("data/processed/meta_bulk.rds")
 pcd_up   <- read.csv("results/tables/pcd_intersect_up.csv")$gene
 
 # ============================================================
-# 1. IYILESTIRILMIS KORELASYON HEATMAP (gen isimleri ile)
+# 1. IMPROVED KORELASYON HEATMAP (gen isimleri ile)
 # ============================================================
-cat("=== Korelasyon Heatmap (iyilestirilmis) ===\n")
+cat("=== Correlation Heatmap (improved) ===\n")
 
 top50 <- read.csv("results/tables/top50_correlated.csv")$gene
 top50 <- intersect(top50, rownames(expr_sym))
 
-# En onemli 40 geni al (gorsel sadelik icin)
+# Take top 40 most important genes (for visual simplicity)
 top40 <- top50[1:min(40, length(top50))]
 top_expr <- expr_sym[top40, ]
 top_cor  <- cor(t(top_expr), method = "spearman")
@@ -60,12 +60,12 @@ pheatmap(top_cor,
          treeheight_col    = 40)
 dev.off()
 
-# Alternatif: Sadece 5 karakteristik geni odakli
-cat("   Fig10b: Karakteristik genler + top korele\n")
+# Alternatif: Sadece 5 characteristic geni odakli
+cat("   Fig10b: Characteristic genes + top correlated\n")
 paper_genes <- c("Ctsd", "Abca1", "Cst7", "Ctsb", "Cybb")
 paper_genes <- intersect(paper_genes, rownames(expr_sym))
 
-# Her karakteristik genin en yuksek korele oldugu 5 geni al
+# Her characteristic genin en high correlated oldugu 5 geni al
 cor_with_paper <- list()
 for (g in paper_genes) {
   cors <- apply(expr_sym, 1, function(x) cor(x, expr_sym[g, ], method = "spearman"))
@@ -95,13 +95,13 @@ pheatmap(focus_cor,
          angle_col         = 90,
          color             = my_colors,
          border_color      = "white",
-         main              = "5 Karakteristik Gen + Korele Genler",
+         main              = "5 Characteristic Genes + Correlated Genes",
          treeheight_row    = 30,
          treeheight_col    = 30)
 dev.off()
 
 # ============================================================
-# 2. IYILESTIRILMIS LASSO CV
+# 2. IMPROVED LASSO CV
 # ============================================================
 cat("=== Lasso CV (iyilestirilmis) ===\n")
 
@@ -112,7 +112,7 @@ y_num <- as.numeric(y) - 1
 cvfit <- cv.glmnet(as.matrix(X), y_num,
                    family = "binomial", alpha = 1, nfolds = 10)
 
-# CV curve verilerini cikar
+# Extract CV curve data
 cv_df <- data.frame(
   log_lambda = log(cvfit$lambda),
   cvm        = cvfit$cvm,
@@ -172,7 +172,7 @@ ggsave(file.path(OUT, "Fig8A_LassoCoef.png"), p_coef,
        width = 7, height = 5, dpi = 300)
 
 # ============================================================
-# 3. IYILESTIRILMIS RANDOM FOREST
+# 3. IMPROVED RANDOM FOREST
 # ============================================================
 cat("=== Random Forest (iyilestirilmis) ===\n")
 
@@ -185,7 +185,7 @@ imp_df <- data.frame(
   gini = imp[, gini_col]
 ) %>% arrange(desc(gini))
 
-# Tum genleri goster (18 gen zaten)
+# Tum genes goster (18 gen zaten)
 p_rf <- ggplot(imp_df, aes(x = reorder(gene, gini), y = gini)) +
   geom_col(fill = "#4575b4", alpha = 0.85, width = 0.7) +
   geom_text(aes(label = round(gini, 2)),
@@ -204,7 +204,7 @@ ggsave(file.path(OUT, "Fig8B_RF_Importance_v2.png"), p_rf,
        width = 8, height = 6, dpi = 300)
 
 # ============================================================
-# 4. IYILESTIRILMIS VENN DIAGRAMLARI
+# 4. IMPROVED VENN DIAGRAMLARI
 # ============================================================
 cat("=== Venn Diagramlari (iyilestirilmis) ===\n")
 
@@ -283,11 +283,11 @@ grid.text(paste0("Overlap: ", n_both, " genes: ",
 dev.off()
 
 cat("\n=== TAMAMLANDI ===\n")
-cat("Yeni figurler:\n")
-cat("  -> Fig10_Correlation_Heatmap_v2.png (gen isimleri ile)\n")
-cat("  -> Fig10b_Focus_Correlation.png (5 gen + korele)\n")
-cat("  -> Fig8A_LassoCV_v2.png (duzeltilmis)\n")
-cat("  -> Fig8A_LassoCoef.png (yeni)\n")
-cat("  -> Fig8B_RF_Importance_v2.png (tum genler)\n")
-cat("  -> Fig5_Venn_v2.png (profesyonel)\n")
-cat("  -> Fig8C_Venn_v2.png (profesyonel)\n")
+cat("Yeni figures:\n")
+cat("  -> Fig10_Correlation_Heatmap_v2.png (with gene names)\n")
+cat("  -> Fig10b_Focus_Correlation.png (5 gen + correlated)\n")
+cat("  -> Fig8A_LassoCV_v2.png (improved)\n")
+cat("  -> Fig8A_LassoCoef.png (new)\n")
+cat("  -> Fig8B_RF_Importance_v2.png (all genes)\n")
+cat("  -> Fig5_Venn_v2.png (professional)\n")
+cat("  -> Fig8C_Venn_v2.png (professional)\n")

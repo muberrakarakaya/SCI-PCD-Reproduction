@@ -1,6 +1,6 @@
 # ============================================================
 # 04_deg_analysis.R
-# Bulk RNA-seq DEG analizi: ComBat + limma
+# Bulk RNA-seq DEG analysis: ComBat + limma
 # ============================================================
 
 suppressPackageStartupMessages({
@@ -18,19 +18,19 @@ if (basename(getwd()) != "SCI-PCD-Reproduction") {
 dir.create("results/tables",  showWarnings = FALSE, recursive = TRUE)
 dir.create("results/figures", showWarnings = FALSE, recursive = TRUE)
 
-# --- 1. Filtrelenmis verileri yukle ---
-cat("Filtrelenmis bulk verileri yukleniyor...\n")
+# --- 1. Load filtered data ---
+cat("Loading filtered bulk data...\n")
 eset5296  <- readRDS("data/processed/eset5296_filt.rds")
 eset47681 <- readRDS("data/processed/eset47681_filt.rds")
 
-# --- 2. Gen sembollerini hizala ---
+# --- 2. Gen symbollerini hizala ---
 common_genes <- intersect(rownames(eset5296), rownames(eset47681))
-cat("Ortak prob sayisi:", length(common_genes), "\n")
+cat("Common probe count:", length(common_genes), "\n")
 
 expr_5296  <- exprs(eset5296)[common_genes, ]
 expr_47681 <- exprs(eset47681)[common_genes, ]
 
-# --- 3. Ornek metadata hazirla ---
+# --- 3. Prepare sample metadata ---
 meta_5296 <- data.frame(
   sample  = colnames(expr_5296),
   group   = pData(eset5296)$group,
@@ -47,7 +47,7 @@ meta <- rbind(meta_5296, meta_47681)
 
 # --- 4. Ekspresyon matrislerini birlestir ---
 expr_all <- cbind(expr_5296, expr_47681)
-cat("Birlesmis matris:", nrow(expr_all), "gen x", ncol(expr_all), "ornek\n")
+cat("Birlesmis matris:", nrow(expr_all), "gen x", ncol(expr_all), "sample\n")
 
 # --- 5. ComBat batch duzeltme ---
 cat("ComBat batch duzeltmesi yapiliyor...\n")
@@ -61,7 +61,7 @@ expr_combat <- ComBat(
   par.prior  = TRUE,
   prior.plots = FALSE
 )
-cat("ComBat tamamlandi.\n")
+cat("ComBat completed.\n")
 
 # --- 6. limma DEG analizi ---
 cat("limma DEG analizi...\n")
@@ -86,11 +86,11 @@ deg_sig <- deg_table[
 deg_up   <- deg_sig[deg_sig$logFC >  1, ]
 deg_down <- deg_sig[deg_sig$logFC < -1, ]
 
-cat("\n=== DEG Sonuclari ===\n")
-cat("Toplam DEG   :", nrow(deg_sig),  "\n")
-cat("Yukari (up)  :", nrow(deg_up),   "\n")
-cat("Asagi (down) :", nrow(deg_down), "\n")
-cat("Makale hedefi: 474 up, 11 down\n")
+cat("\n=== DEG Results ===\n")
+cat("Total DEG   :", nrow(deg_sig),  "\n")
+cat("Up-regulated  :", nrow(deg_up),   "\n")
+cat("Down-regulated:", nrow(deg_down), "\n")
+cat("Paper target: 474 up, 11 down\n")
 
 # --- 8. Kaydet ---
 write.csv(deg_table, "results/tables/deg_all.csv")
@@ -113,7 +113,7 @@ legend("topright", legend = c("Up", "Down", "NS"),
        col = c("red", "blue", "grey"), pch = 20)
 dev.off()
 
-cat("\nKaydedildi:\n")
+cat("\nSaved:\n")
 cat("  -> results/tables/deg_all.csv\n")
 cat("  -> results/tables/deg_up.csv\n")
 cat("  -> results/tables/deg_down.csv\n")

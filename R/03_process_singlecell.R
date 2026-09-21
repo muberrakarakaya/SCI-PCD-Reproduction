@@ -15,12 +15,12 @@ if (basename(getwd()) != "SCI-PCD-Reproduction") {
   setwd("~/Desktop/SCI-PCD-Reproduction")
 }
 
-# --- 1. Ham veriyi yukle ---
-cat("Ham single-cell verisi yukleniyor...\n")
+# --- 1. Load raw data ---
+cat("Loading raw single-cell data...\n")
 seurat_raw <- readRDS("data/processed/seurat_raw.rds")
 
 # --- 2. QC metrikleri ---
-cat("QC metrikleri hesaplaniyor...\n")
+cat("QC metrikleri is being calculated...\n")
 seurat_raw[["percent.mt"]]   <- PercentageFeatureSet(seurat_raw, pattern = "^mt-")
 seurat_raw[["percent.ribo"]] <- PercentageFeatureSet(seurat_raw, pattern = "^Rp[sl]")
 seurat_raw[["percent.hb"]]   <- PercentageFeatureSet(seurat_raw, pattern = "^Hb[ab]")
@@ -35,7 +35,7 @@ seurat_strict <- subset(
            percent.ribo > 3 &
            percent.hb   < 0.1
 )
-cat("   Siki filtre sonrasi:", ncol(seurat_strict), "hucre\n")
+cat("   Siki filtre sonrasi:", ncol(seurat_strict), "cell\n")
 
 # --- 4. Normalize + JoinLayers ---
 seurat_strict <- NormalizeData(seurat_strict, verbose = FALSE)
@@ -48,22 +48,22 @@ sce <- as.SingleCellExperiment(seurat_strict)
 sce <- scDblFinder(sce, samples = "sample")
 
 seurat_strict$doublet_class <- sce$scDblFinder.class
-cat("   Doublet orani:",
+cat("   Doublet ratio:",
     round(mean(sce$scDblFinder.class == "doublet") * 100, 1), "%\n")
 
 # --- 6. Singlet'leri tut ---
 seurat_clean <- subset(seurat_strict, subset = doublet_class == "singlet")
-cat("Temiz hucre sayisi:", ncol(seurat_clean), "\n")
+cat("Clean cell count:", ncol(seurat_clean), "\n")
 
 # --- 7. Kaydet ---
 saveRDS(seurat_clean, "data/processed/seurat_clean.rds")
 
 # --- 8. Ozet ---
-cat("\nGrup dagilimi:\n");  print(table(seurat_clean$group))
-cat("\nOrnek dagilimi:\n"); print(table(seurat_clean$sample))
+cat("\nGrup distribution:\n");  print(table(seurat_clean$group))
+cat("\nSample distribution:\n"); print(table(seurat_clean$sample))
 
 sink("results/session_info_singlecell.txt")
 sessionInfo()
 sink()
 
-cat("\nKaydedildi: data/processed/seurat_clean.rds\n")
+cat("\nSaved: data/processed/seurat_clean.rds\n")

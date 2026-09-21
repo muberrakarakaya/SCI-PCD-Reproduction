@@ -1,6 +1,6 @@
 # ============================================================
 # 09_immune_infiltration.R
-# ssGSEA ile immun hucre infiltrasyonu
+# Immune cell infiltration via ssGSEA
 # ============================================================
 
 suppressPackageStartupMessages({
@@ -19,7 +19,7 @@ dir.create("results/tables",  showWarnings = FALSE, recursive = TRUE)
 dir.create("results/figures", showWarnings = FALSE, recursive = TRUE)
 
 # --- 1. Veri ---
-cat("Veri yukleniyor...\n")
+cat("Loading data...\n")
 expr_sym <- readRDS("data/processed/expr_symbols.rds")
 meta     <- readRDS("data/processed/meta_bulk.rds")
 
@@ -44,7 +44,7 @@ immune_sets <- list(
 
 immune_sets <- lapply(immune_sets, function(x) intersect(x, rownames(expr_sym)))
 immune_sets <- immune_sets[sapply(immune_sets, length) >= 2]
-cat("Kullanilabilir immun hucre tipi:", length(immune_sets), "\n")
+cat("Kullanilabilir immun cell tipi:", length(immune_sets), "\n")
 
 # --- 3. ssGSEA ---
 cat("ssGSEA skorlamasi...\n")
@@ -61,7 +61,7 @@ immune_df <- data.frame(
   stringsAsFactors = FALSE
 )
 
-# ssgsea_scores: satir = hucre tipi, sutun = ornek
+# ssgsea_scores: satir = cell tipi, sutun = sample
 for (ct in rownames(ssgsea_scores)) {
   immune_df[[ct]] <- as.numeric(ssgsea_scores[ct, ])
 }
@@ -101,7 +101,7 @@ write.csv(test_results, "results/tables/immune_tests.csv", row.names = FALSE)
 write.csv(immune_df,     "results/tables/immune_scores.csv", row.names = FALSE)
 
 # --- 6. Boxplot ---
-cat("\nGorseller olusturuluyor...\n")
+cat("\nGenerating figures...\n")
 immune_long <- melt(immune_df, id.vars = c("sample", "group"),
                     variable.name = "cell_type", value.name = "score")
 
@@ -116,8 +116,8 @@ p <- ggplot(immune_long, aes(x = cell_type, y = score, fill = group)) +
 ggsave("results/figures/immune_boxplot.png", p,
        width = 14, height = 7, dpi = 100)
 
-# --- 7. Korelasyon: karakteristik genler vs immun hucreler ---
-cat("\nKorelasyon hesaplaniyor...\n")
+# --- 7. Correlation: characteristic genes vs immune cells ---
+cat("\nCalculating correlation...\n")
 paper_genes <- c("Ctsd", "Abca1", "Cst7", "Ctsb", "Cybb")
 paper_genes <- intersect(paper_genes, rownames(expr_sym))
 
@@ -136,7 +136,7 @@ for (g in paper_genes) {
 }
 
 write.csv(cor_matrix, "results/tables/immune_correlation.csv")
-cat("\nKorelasyon matrisi kaydedildi.\n")
+cat("\nCorrelation matrix saved.\n")
 print(round(cor_matrix, 3))
 
 # --- 8. Heatmap ---
@@ -146,7 +146,7 @@ image(t(cor_matrix[nrow(cor_matrix):1, ]),
       col = colorRampPalette(c("blue", "white", "red"))(50),
       axes = FALSE,
       zlim = c(-1, 1),
-      main = "Karakteristik Genler vs Immun Hucreler")
+      main = "Characteristic Genes vs Immune Cells")
 axis(1, at = seq(0, 1, length.out = ncol(cor_matrix)),
      labels = colnames(cor_matrix), las = 2, cex.axis = 0.8)
 axis(2, at = seq(0, 1, length.out = nrow(cor_matrix)),
@@ -155,7 +155,7 @@ dev.off()
 
 saveRDS(ssgsea_scores, "data/processed/ssgsea_immune.rds")
 
-cat("\nKaydedildi:\n")
+cat("\nSaved:\n")
 cat("  -> results/tables/immune_tests.csv\n")
 cat("  -> results/tables/immune_scores.csv\n")
 cat("  -> results/tables/immune_correlation.csv\n")

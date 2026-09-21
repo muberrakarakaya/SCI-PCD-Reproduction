@@ -1,6 +1,6 @@
 # ============================================================
 # 15_singlecell_umap.R
-# Single-cell: PCA + UMAP + kumeleme + anotasyon
+# Single-cell: PCA + UMAP + clusterleme + anotasyon
 # ============================================================
 
 suppressPackageStartupMessages({
@@ -21,12 +21,12 @@ dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 
 mem.maxVSize(32000)
 
-# --- 1. Veriyi yukle ---
-cat("Veri yukleniyor...\n")
+# --- 1. Veriyi load ---
+cat("Loading data...\n")
 seu <- readRDS("data/processed/seurat_clean.rds")
-cat("Hucre sayisi:", ncol(seu), "\n")
+cat("Cell count:", ncol(seu), "\n")
 
-# --- 2. Normalizasyon + degisken genler ---
+# --- 2. Normalizasyon + variable genler ---
 cat("Normalize ediliyor...\n")
 seu <- NormalizeData(seu, verbose = FALSE)
 seu <- FindVariableFeatures(seu, selection.method = "vst",
@@ -51,20 +51,20 @@ ggsave(file.path(OUT, "Fig2A_ElbowPlot.png"), p_elbow,
 cat("UMAP...\n")
 seu <- RunUMAP(seu, dims = 1:20, verbose = FALSE)
 
-# --- 6. Kumeleme ---
-cat("Kumeleme...\n")
+# --- 6. Clustering ---
+cat("Clustering...\n")
 seu <- FindNeighbors(seu, dims = 1:20, verbose = FALSE)
 seu <- FindClusters(seu, resolution = 0.5, verbose = FALSE)
 
-cat("Kume sayisi:", length(levels(seu$seurat_clusters)), "\n")
+cat("Cluster count:", length(levels(seu$seurat_clusters)), "\n")
 
-# --- 7. UMAP figurleri ---
-cat("UMAP figurleri...\n")
+# --- 7. UMAP figuresi ---
+cat("UMAP figuresi...\n")
 
 p_umap_cluster <- DimPlot(seu, reduction = "umap",
                           label = TRUE, repel = TRUE, label.size = 5) +
   theme_bw(base_size = 13) +
-  labs(title = "UMAP - Kumeleme (resolution = 0.5)")
+  labs(title = "UMAP - Clustering (resolution = 0.5)")
 ggsave(file.path(OUT, "Fig2B_UMAP_clusters.png"), p_umap_cluster,
        width = 9, height = 7, dpi = 300)
 
@@ -79,7 +79,7 @@ ggsave(file.path(OUT, "Fig2C_UMAP_group.png"), p_umap_group,
 p_umap_sample <- DimPlot(seu, reduction = "umap",
                          group.by = "sample") +
   theme_bw(base_size = 12) +
-  labs(title = "UMAP - Ornekler")
+  labs(title = "UMAP - Samples")
 ggsave(file.path(OUT, "Fig2D_UMAP_sample.png"), p_umap_sample,
        width = 10, height = 7, dpi = 300)
 
@@ -91,7 +91,7 @@ p_umap_split <- DimPlot(seu, reduction = "umap",
 ggsave(file.path(OUT, "Fig2E_UMAP_split.png"), p_umap_split,
        width = 12, height = 6, dpi = 300)
 
-# --- 8. Marker genleri ---
+# --- 8. Marker genes ---
 cat("Marker kontrolu...\n")
 
 markers <- c(
@@ -108,17 +108,17 @@ markers <- c(
   "Col1a1", "Pdgfrb"
 )
 markers <- intersect(markers, rownames(seu))
-cat("Bulunan marker sayisi:", length(markers), "\n")
+cat("Number of markers found:", length(markers), "\n")
 
 p_dot <- DotPlot(seu, features = markers, cluster.idents = TRUE) +
   RotatedAxis() +
   theme_bw(base_size = 10) +
-  labs(title = "Hucre Tipi Marker Ifadesi")
+  labs(title = "Cell Type Marker Expression")
 ggsave(file.path(OUT, "Fig2F_MarkerDotPlot.png"), p_dot,
        width = 14, height = 8, dpi = 300)
 
-# --- 9. 5 karakteristik gen ---
-cat("Karakteristik genler...\n")
+# --- 9. 5 characteristic gen ---
+cat("Characteristic genes...\n")
 paper_genes <- c("Ctsd", "Abca1", "Cst7", "Ctsb", "Cybb")
 paper_genes <- intersect(paper_genes, rownames(seu))
 
@@ -139,8 +139,8 @@ if (length(paper_genes) > 0) {
          width = 18, height = 8, dpi = 300)
 }
 
-# --- 10. Hucre orani ---
-cat("Hucre orani...\n")
+# --- 10. Cell ratio ---
+cat("Cell ratio...\n")
 
 ratio_df <- seu@meta.data %>%
   group_by(seurat_clusters, group) %>%
@@ -153,7 +153,7 @@ p_ratio <- ggplot(ratio_df, aes(x = seurat_clusters, y = prop, fill = group)) +
   scale_fill_manual(values = c("Control" = "#4575b4", "SCI" = "#d73027")) +
   theme_bw(base_size = 12) +
   theme(panel.grid.minor = element_blank()) +
-  labs(title = "Hucre Orani - Group", x = "Kume", y = "Oran")
+  labs(title = "Cell Ratio - Group", x = "Cluster", y = "Ratio")
 ggsave(file.path(OUT, "Fig2I_CellRatio_group.png"), p_ratio,
        width = 10, height = 5, dpi = 300)
 
@@ -168,7 +168,7 @@ p_ratio_sample <- ggplot(ratio_sample, aes(x = seurat_clusters, y = prop, fill =
   theme_bw(base_size = 11) +
   theme(panel.grid.minor = element_blank(),
         axis.text.x = element_text(angle = 45, hjust = 1)) +
-  labs(title = "Hucre Orani - Ornek", x = "Kume", y = "Oran")
+  labs(title = "Cell Ratio - Sample", x = "Cluster", y = "Ratio")
 ggsave(file.path(OUT, "Fig2J_CellRatio_sample.png"), p_ratio_sample,
        width = 12, height = 5, dpi = 300)
 
@@ -176,5 +176,5 @@ ggsave(file.path(OUT, "Fig2J_CellRatio_sample.png"), p_ratio_sample,
 saveRDS(seu, "data/processed/seurat_umap.rds")
 
 cat("\n=== TAMAMLANDI ===\n")
-cat("Hucre:", ncol(seu), "| Kume:", length(levels(seu$seurat_clusters)), "\n")
+cat("Cells:", ncol(seu), "| Clusters:", length(levels(seu$seurat_clusters)), "\n")
 cat("Figurler:", OUT, "\n")

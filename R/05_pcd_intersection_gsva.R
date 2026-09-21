@@ -1,6 +1,6 @@
 # ============================================================
 # 05_pcd_intersection_gsva.R
-# PCD gen seti ile kesişim + GSVA skorlaması
+# PCD gene set intersection + GSVA scoring
 # ============================================================
 
 suppressPackageStartupMessages({
@@ -19,8 +19,8 @@ if (basename(getwd()) != "SCI-PCD-Reproduction") {
 dir.create("results/tables",  showWarnings = FALSE, recursive = TRUE)
 dir.create("results/figures", showWarnings = FALSE, recursive = TRUE)
 
-# --- 1. Probe ID -> Gen Sembolü dönüşümü ---
-cat("Platform annotation yukleniyor...\n")
+# --- 1. Probe ID -> Gene Symbol conversion ---
+cat("Loading platform annotation...\n")
 gpl_file <- "data/raw/GSE5296/GPL1261.soft.gz"
 if (!file.exists(gpl_file)) {
   gpl <- getGEO("GPL1261", destdir = "data/raw/GSE5296")
@@ -29,32 +29,32 @@ if (!file.exists(gpl_file)) {
 }
 gpl_table <- Table(gpl)
 
-# Probe -> Sembol haritası
+# Probe -> Symbol mapping
 probe2symbol <- setNames(
   as.character(gpl_table$`Gene Symbol`),
   as.character(gpl_table$ID)
 )
-# Boş sembolleri temizle
+# Clean empty symbols
 probe2symbol <- probe2symbol[probe2symbol != "" & !is.na(probe2symbol)]
 
-cat("Toplam probe-sembol eslesmesi:", length(probe2symbol), "\n")
+cat("Total probe-symbol mapping:", length(probe2symbol), "\n")
 
-# --- 2. DEG tablosunu yükle ve sembol ekle ---
-cat("DEG tablosu yukleniyor...\n")
+# --- 2. Load DEG table and add gene symbols ---
+cat("Loading DEG table...\n")
 deg_up   <- read.csv("results/tables/deg_up.csv",   row.names = 1)
 deg_down <- read.csv("results/tables/deg_down.csv", row.names = 1)
 
 deg_up$symbol   <- probe2symbol[rownames(deg_up)]
 deg_down$symbol <- probe2symbol[rownames(deg_down)]
 
-# Sembolü olanları filtrele
+# Filter those with symbols
 deg_up_symbols   <- unique(na.omit(deg_up$symbol))
 deg_down_symbols <- unique(na.omit(deg_down$symbol))
 
-cat("Up sembol sayisi  :", length(deg_up_symbols),   "\n")
-cat("Down sembol sayisi:", length(deg_down_symbols), "\n")
+cat("Up symbol count   :", length(deg_up_symbols),   "\n")
+cat("Down symbol count :", length(deg_down_symbols), "\n")
 
-# Sembollü DEG tablolarını kaydet
+# Save symbol-annotated DEG tables
 write.csv(deg_up,   "results/tables/deg_up_symbols.csv")
 write.csv(deg_down, "results/tables/deg_down_symbols.csv")
 
@@ -84,45 +84,45 @@ pcd_genes <- c(
   "Bcl10", "Card9", "Nfkb1", "Rela", "Mapk8", "Mapk9", "Pparg", "Sirt1"
 )
 pcd_genes <- unique(pcd_genes)
-cat("Toplam PCD geni:", length(pcd_genes), "\n")
+cat("Total PCD genes:", length(pcd_genes), "\n")
 
-# --- 4. Kesisim: DEG up ∩ PCD ---
+# --- 4. Intersection: DEG up ∩ PCD ---
 intersect_up   <- intersect(deg_up_symbols,   pcd_genes)
 intersect_down <- intersect(deg_down_symbols, pcd_genes)
 
-cat("\n=== Kesisim Sonuclari ===\n")
+cat("\n=== Intersection Results ===\n")
 cat("DEG up ∩ PCD  :", length(intersect_up),   "gen\n")
 cat("   ", paste(intersect_up, collapse = ", "), "\n")
 cat("DEG down ∩ PCD:", length(intersect_down), "gen\n")
 cat("   ", paste(intersect_down, collapse = ", "), "\n")
-cat("\nMakale hedefi: 22 up, 0 down\n")
+cat("\nPaper target: 22 up, 0 down\n")
 
 write.csv(data.frame(gene = intersect_up),
           "results/tables/pcd_intersect_up.csv", row.names = FALSE)
 write.csv(data.frame(gene = intersect_down),
           "results/tables/pcd_intersect_down.csv", row.names = FALSE)
 
-# --- 5. GSVA için matrisi hazırla ---
+# --- 5. Prepare matrix for GSVA ---
 cat("\nGSVA hazirligi...\n")
 expr_combat <- readRDS("data/processed/expr_combat.rds")
 meta        <- readRDS("data/processed/meta_bulk.rds")
 
-# Probe ID'leri sembole çevir
+# Convert probe IDs to symbols
 expr_symbols <- probe2symbol[rownames(expr_combat)]
 keep <- !is.na(expr_symbols) & expr_symbols != ""
 expr_sym <- expr_combat[keep, ]
 rownames(expr_sym) <- expr_symbols[keep]
 
-# Aynı sembol için birden fazla probe varsa max'ı al
+# If multiple probes per symbol, take max
 expr_sym <- limma::avereps(expr_sym, ID = rownames(expr_sym))
 
 cat("Sembol ekspresyon matrisi:", nrow(expr_sym), "x", ncol(expr_sym), "\n")
 
-# PCD gen setini GSVA formatına cevir
+# Convert PCD gene set to GSVA format
 pcd_in_expr <- intersect(pcd_genes, rownames(expr_sym))
 cat("Ekspresyonda bulunan PCD geni:", length(pcd_in_expr), "\n")
 
-# --- 6. GSVA skorlaması ---
+# --- 6. GSVA scoring ---
 cat("GSVA skorlamasi...\n")
 pcd_list <- list(PCD = pcd_in_expr)
 
@@ -164,7 +164,7 @@ write.csv(pcd_score, "results/tables/gsva_pcd_scores.csv", row.names = FALSE)
 saveRDS(gsva_scores, "data/processed/gsva_pcd_scores.rds")
 saveRDS(expr_sym,    "data/processed/expr_symbols.rds")
 
-cat("\nKaydedildi:\n")
+cat("\nSaved:\n")
 cat("  -> results/tables/pcd_intersect_up.csv\n")
 cat("  -> results/tables/pcd_intersect_down.csv\n")
 cat("  -> results/tables/gsva_pcd_scores.csv\n")

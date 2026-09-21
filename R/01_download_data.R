@@ -1,5 +1,5 @@
 # R/01_download_data.R
-# 01_download_data.R — GEO veri indirme
+# 01_download_data.R - GEO data download
 library(GEOquery)
 
 dir.create("data/raw/GSE5296",   recursive = TRUE, showWarnings = FALSE)
@@ -14,4 +14,4 @@ saveRDS(gse47681, "data/raw/GSE47681/gse47681.rds")
 
 getGEOSuppFiles("GSE189070", baseDir = "data/raw/GSE189070")
 
-message("Veri indirme tamamlandi.")
+message("Data download completed.")

@@ -1,10 +1,10 @@
 # ============================================================
 # 12_immunofluorescence.R
-# Immünofloresan goruntu analizi (deneysel dogrulama simulasyonu)
+# Immunofluorescence image analysis (experimental validation simulation)
 # ============================================================
-# NOT: Gercek deney verisi olmadigindan, bu script:
+# NOTE: Since no real experimental data is available, this script:
 # 1) Literatur temelinde beklenen ifadeyi ozetler
-# 2) Karakteristik genlerin SCI'da yuksek ifade beklentisini belgeler
+# 2) Documents expected high expression of characteristic genes in SCI
 
 suppressPackageStartupMessages({
   library(ggplot2)
@@ -19,11 +19,11 @@ if (basename(getwd()) != "SCI-PCD-Reproduction") {
 dir.create("results/tables",  showWarnings = FALSE, recursive = TRUE)
 dir.create("results/figures", showWarnings = FALSE, recursive = TRUE)
 
-# --- 1. Karakteristik genler ---
+# --- 1. Characteristic genes ---
 paper_genes <- c("Ctsd", "Abca1", "Cst7", "Ctsb", "Cybb")
 
 # --- 2. Literatur temelinde beklenen ifade ---
-# (Makalede gosterildigi uzere, SCI bolgesinde yuksek ifade)
+# (As shown in the paper, high expression in the SCI region)
 expected_expression <- data.frame(
   gene            = paper_genes,
   control_level   = c("Low",  "Low",  "Low",  "Low",  "Low"),
@@ -41,7 +41,7 @@ write.csv(expected_expression,
 print(expected_expression)
 
 # --- 3. Gorsel: SCI vs Control ifade profili ---
-# Bulk RNA-seq verimizden alinan gercek ifade degerleri
+# Actual expression values from our bulk RNA-seq data
 expr_sym <- readRDS("data/processed/expr_symbols.rds")
 meta     <- readRDS("data/processed/meta_bulk.rds")
 
@@ -58,7 +58,7 @@ p <- ggplot(if_long, aes(x = gene, y = expression, fill = group)) +
   geom_boxplot(outlier.size = 0.5) +
   scale_fill_manual(values = c("Control" = "lightblue", "SCI" = "salmon")) +
   theme_minimal() +
-  labs(title = "5 Karakteristik Gen: Control vs SCI (Bulk RNA-seq)",
+  labs(title = "5 Characteristic Genes: Control vs SCI (Bulk RNA-seq)",
        x = "", y = "log2 Expression") +
   theme(plot.title = element_text(hjust = 0.5))
 
@@ -76,9 +76,9 @@ for (g in paper_genes) {
               ifelse(wt$p.value < 0.05, "***", "")))
 }
 
-cat("\nKaydedildi:\n")
+cat("\nSaved:\n")
 cat("  -> results/tables/if_expected.csv\n")
 cat("  -> results/figures/if_expression_plot.png\n")
 
-cat("\nNOT: Gercek immünofloresan goruntuleri icin lab deneyi gereklidir.\n")
-cat("Bu script, makalenin deneysel dogrulamasini sayisal olarak ozetler.\n")
+cat("\nNOTE: Real immunofluorescence images require a lab experiment.\n")
+cat("Bu script, makalenin experimentsel dogrulamasini sayisal olarak ozetler.\n")
