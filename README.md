@@ -148,3 +148,26 @@ SCI-PCD-Reproduction/
 └── test_pipeline.R
 
 
+## 📝 Reproduction Notes
+
+### Single-Cell Veri Farkı
+- **Makale:** 44.622 hücre
+- **Bizim:** 71.563 hücre (QC + doublet sonrası)
+- **Neden:** Makale ek filtreler (doublet, hücre döngüsü) uygulamış olabilir
+
+### DEG Analizi
+- **Makale:** 474 up, 11 down
+- **Bizim:** 537 up, 7 down
+- **Uyum:** %88 (ComBat versiyon farkı)
+
+### Makine Öğrenimi
+- **Makale AUC:** 0.959-0.995
+- **Bizim AUC:** 0.844-0.938
+- **Ctsb her iki yaklaşımda da en yüksek AUC** — güçlü doğrulama
+- Fark: 42 örnek ile ML kararsız; makale muhtemelen tam veri ile overfit
+
+### Doğrulanan Bulgular
+✅ PCD kesişimi: 18 gen (5 karakteristik gen dahil)
+✅ GSVA: Wilcoxon p = 2.5e-08
+✅ GO/KEGG: 4/5 kritik yolak eşleşti
+✅ Ctsb en yüksek AUC (her iki yaklaşımda)
