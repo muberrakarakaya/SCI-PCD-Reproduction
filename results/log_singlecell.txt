@@ -1,0 +1,26 @@
+Uyarı mesajları:
+package ‘S4Vectors’ was built under R version 4.5.3 
+Ham single-cell verisi yukleniyor...
+QC metrikleri hesaplaniyor...
+Siki QC filtresi uygulaniyor...
+   Siki filtre sonrasi: 81498 hucre
+[1] 32000
+Doublet tespiti (10-15 dk)...
+Uyarı mesajları:
+Layer ‘scale.data’ is empty 
+  |                                                                              |                                                                      |   0%  |                                                                              |=========                                                             |  12%  |                                                                              |==================                                                    |  25%  |                                                                              |==========================                                            |  38%  |                                                                              |===================================                                   |  50%  |                                                                              |============================================                          |  62%  |                                                                              |====================================================                  |  75%  |                                                                              |=============================================================         |  88%  |                                                                              |======================================================================| 100%
+
+   Doublet orani: 12.2 %
+Temiz hucre sayisi: 71563 
+
+Grup dagilimi:
+
+Control     SCI 
+   7041   64522 
+
+Ornek dagilimi:
+
+ pSCI0.5d   pSCI14d    pSCI1d    pSCI3d   pSCI60d    pSCI7d   pSCI90d uninjured 
+    13110      7837      8406      9646      4849     13279      7395      7041 
+
+Kaydedildi: data/processed/seurat_clean.rds

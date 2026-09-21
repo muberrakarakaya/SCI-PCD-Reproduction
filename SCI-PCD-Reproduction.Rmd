@@ -1,0 +1,172 @@
+---
+title: "SCI-PCD-Reproduction"
+author: "Müberra Karakaya"
+date: "2026-09-18"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+
+
+```{r}
+# 1. renv ve BiocManager kur
+install.packages("renv")
+install.packages("BiocManager")
+
+# 2. CRAN paketleri (hızlı)
+install.packages(c("glmnet", "randomForest", "pROC", "pheatmap",
+                   "ggplot2", "dplyr", "tidyr", "cowplot",
+                   "readr", "tibble", "matrixStats", "RColorBrewer",
+                   "ggrepel", "GEOquery"))
+
+# 3. Bioconductor paketleri (bu biraz uzun sürebilir)
+BiocManager::install(c("limma", "GSVA", "sva", "preprocessCore",
+                       "clusterProfiler", "org.Mm.eg.db",
+                       "SingleCellExperiment", "SummarizedExperiment"),
+                     update = FALSE, ask = FALSE)
+
+# 4. Seurat (en büyük paket - uzun sürebilir)
+install.packages("Seurat")
+```
+
+```{r}
+# R konsolunda:
+setwd("~/Desktop/SCI-PCD-Reproduction")
+source("R/00_setup.R")
+```
+
+```{r}
+# Her paketi yükle ve sürümünü kontrol et
+pkgs <- c("GEOquery", "limma", "Seurat", "GSVA", "sva",
+          "preprocessCore", "clusterProfiler", "glmnet",
+          "randomForest", "pROC", "ggplot2")
+
+for (p in pkgs) {
+  if (requireNamespace(p, quietly = TRUE)) {
+    cat("✅", p, ":", as.character(packageVersion(p)), "\n")
+  } else {
+    cat("❌", p, "KURULU DEĞİL\n")
+  }
+}
+```
+
+```{r}
+BiocManager::install("GEOquery", update = FALSE, ask = FALSE)
+```
+
+```{r}
+# Çalışma dizinini kontrol et
+getwd()
+setwd("~/Desktop/SCI-PCD-Reproduction")
+```
+
+```{r}
+getwd()
+list.files()
+```
+
+```{r}
+readLines("R/01_download_data.R")
+
+```
+
+```{r}
+#Bulk Verileri İndir
+library(GEOquery)
+
+gse5296  <- getGEO("GSE5296",  destdir = "data/raw/GSE5296",  GSEMatrix = TRUE, getGPL = TRUE)
+gse47681 <- getGEO("GSE47681", destdir = "data/raw/GSE47681", GSEMatrix = TRUE, getGPL = TRUE)
+
+saveRDS(gse5296,  "data/raw/GSE5296/gse5296.rds")
+saveRDS(gse47681, "data/raw/GSE47681/gse47681.rds")
+```
+
+```{r}
+list.files("data/raw/GSE5296",  full.names = TRUE)
+list.files("data/raw/GSE47681", full.names = TRUE)
+```
+
+```{r}
+class(gse5296)
+length(gse5296)
+class(gse5296[[1]])
+dim(exprs(gse5296[[1]]))
+```
+
+```{r}
+# Örnek Bilgilerini kontrol et
+ pData(gse5296[[1]])[, 1:5]
+table(pData(gse5296[[1]])$title)
+```
+
+```{r}
+dim(exprs(gse5296[[1]]))
+dim(exprs(gse47681[[1]]))
+table(pData(gse5296[[1]])$title)
+table(pData(gse47681[[1]])$title)
+```
+```{r}
+saveRDS(gse5296,  "data/raw/GSE5296/gse5296_full.rds")
+saveRDS(gse47681, "data/raw/GSE47681/gse47681_full.rds")
+
+# Kontrol
+list.files("data/raw/GSE5296", pattern = "\\.rds$")
+list.files("data/raw/GSE47681", pattern = "\\.rds$")
+```
+
+```{r}
+# GSE5296 sütun isimleri
+colnames(pData(gse5296[[1]]))
+
+# GSE47681 sütun isimleri
+colnames(pData(gse47681[[1]]))
+
+# İlk örneğin tüm bilgileri
+pData(gse5296[[1]])[1, ]
+pData(gse47681[[1]])[1, ]
+```
+
+```{r}
+# GSE5296: Sham vs Injury dağılımı
+table(grepl("_S_", pData(gse5296[[1]])$title))
+table(grepl("_I_", pData(gse5296[[1]])$title))
+
+# GSE47681: WT vs KO dağılımı
+table(grepl("WT", pData(gse47681[[1]])$title))
+table(grepl("KO", pData(gse47681[[1]])$title))
+```
+
+
+```{r}
+colnames(pData(gse5296[[1]]))
+colnames(pData(gse47681[[1]]))
+pData(gse5296[[1]])[1, ]
+pData(gse47681[[1]])[1, ]
+```
+```{r}
+
+```
+
