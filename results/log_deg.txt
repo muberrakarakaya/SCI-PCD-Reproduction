@@ -1,0 +1,28 @@
+Filtrelenmis bulk verileri yukleniyor...
+Ortak prob sayisi: 45101 
+Birlesmis matris: 45101 gen x 42 ornek
+ComBat batch duzeltmesi yapiliyor...
+Found 5893 genes with uniform expression within a single batch (all zeros); these will not be adjusted for batch.
+Found2batches
+Adjusting for1covariate(s) or covariate level(s)
+Standardizing Data across genes
+Fitting L/S model and finding priors
+Finding parametric adjustments
+Adjusting the Data
+
+ComBat tamamlandi.
+limma DEG analizi...
+
+=== DEG Sonuclari ===
+Toplam DEG   : 544 
+Yukari (up)  : 537 
+Asagi (down) : 7 
+Makale hedefi: 474 up, 11 down
+null device 
+          1 
+
+Kaydedildi:
+  -> results/tables/deg_all.csv
+  -> results/tables/deg_up.csv
+  -> results/tables/deg_down.csv
+  -> results/figures/volcano_bulk.png
