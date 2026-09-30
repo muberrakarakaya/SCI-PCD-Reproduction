@@ -26,3 +26,9 @@ Thumbs.db
 # Log files (auto-generated, not tracked)
 results/log_*.txt
 results/session_info*.txt
+
+# Generated reports (large files)
+SCI-PCD-Report.html
+SCI-PCD-Report.pdf
+*.pdf
+generate_report.py
