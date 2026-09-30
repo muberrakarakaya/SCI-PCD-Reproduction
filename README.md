@@ -17,6 +17,22 @@ Independent computational reproduction of a study investigating **Programmed Cel
 
 ---
 
+## 🚀 Quick Start
+
+    git clone https://github.com/Mukastas/SCI-PCD-Reproduction.git
+    cd SCI-PCD-Reproduction
+
+    # Run full pipeline
+    bash scripts/run_pipeline.sh
+
+    # Or run specific steps
+    bash scripts/run_pipeline.sh 04 05 06
+
+    # List all steps
+    bash scripts/run_pipeline.sh --list
+
+---
+
 ## 🔑 Key Findings
 
 ### 5 Characteristic Genes
@@ -29,19 +45,108 @@ Independent computational reproduction of a study investigating **Programmed Cel
 | Cst7 | Cysteine protease inhibitor | 0.851 | 0.995 |
 | Cybb | NADPH oxidase | 0.844 | 0.959 |
 
-All 5 genes significantly elevated in SCI (p < 0.001).
+**All 5 genes significantly elevated in SCI (p < 0.001).**
+
+---
+
+## 📈 Pipeline Overview
+
+| # | Step | Tool |
+|---|------|------|
+| 00 | Setup | BiocManager |
+| 01 | Download | GEOquery |
+| 02 | Bulk processing | preprocessCore + sva::ComBat |
+| 03 | Single-cell | Seurat + scDblFinder |
+| 04 | DEG analysis | limma |
+| 05 | PCD intersection | GSVA |
+| 06 | GO/KEGG | clusterProfiler |
+| 07 | PPI network | STRING |
+| 08 | ML selection | glmnet + randomForest |
+| 09 | Immune infiltration | GSVA (ssGSEA) |
+| 10 | Correlation + GSEA | clusterProfiler |
+| 11 | Regulatory network | RegNetwork |
+| 12 | Expression validation | Wilcoxon |
+| 13 | Publication figures | ggplot2 |
+| 14 | Improved figures | ggplot2 |
+| 15 | Single-cell UMAP | Seurat |
+
+---
+
+## 🎨 Publication Figures
+
+### Bulk RNA-seq Analysis
+
+**PCA + Volcano Plot**
+
+![PCA + Volcano](results/publication/Fig3_AB.png)
+
+**Top 50 DEG Heatmap**
+
+![Top 50 DEG Heatmap](results/publication/Fig3C_Heatmap_Top50DEG.png)
+
+### PCD Gene Intersection
+
+**Venn Diagram (DEG ∩ PCD)**
+
+![Venn DEG ∩ PCD](results/publication/Fig5_Venn_v2.png)
+
+**PCD Intersection Genes Heatmap**
+
+![PCD Genes Heatmap](results/publication/Fig6A_Heatmap_PCDgenes.png)
+
+**PCD Genes Boxplot**
+
+![PCD Genes Boxplot](results/publication/Fig6B_Boxplot_PCDgenes.png)
+
+### Machine Learning
+
+**ROC Curves**
+
+![ROC Curves](results/publication/Fig8D_ROC_Curves.png)
+
+**Lasso Cross-Validation**
+
+![Lasso CV](results/publication/Fig8A_LassoCV_v2.png)
+
+**Lasso Coefficients**
+
+![Lasso Coefficients](results/publication/Fig8A_LassoCoef.png)
+
+**Random Forest Importance**
+
+![RF Importance](results/publication/Fig8B_RF_Importance_v2.png)
+
+**Lasso ∩ Random Forest Venn**
+
+![Venn ML](results/publication/Fig8C_Venn_v2.png)
+
+### Single-Cell Analysis
+
+**UMAP Clustering**
+
+![UMAP Clusters](results/publication/Fig2B_UMAP_clusters.png)
+
+**Cell Type Marker Expression**
+
+![Marker DotPlot](results/publication/Fig2F_MarkerDotPlot.png)
+
+**5 Characteristic Genes FeaturePlot**
+
+![FeaturePlot 5 Genes](results/publication/Fig2G_FeaturePlot_5genes.png)
+
+**FeaturePlot Split by Group**
+
+![FeaturePlot Split](results/publication/Fig2H_FeaturePlot_split.png)
 
 ### Immune Infiltration
 
-- **Increased:** M0/M1 macrophages, dendritic cells, microglia
-- **Decreased:** Plasma cells, neutrophils, Tregs
+**ssGSEA Boxplot**
 
-### Key KEGG Pathways
+![Immune Boxplot](results/publication/Fig9A_Immune_Boxplot.png)
 
-- Lipid and atherosclerosis (p = 7.8e-12)
-- Apoptosis (p = 2.2e-08)
-- NOD-like receptor signaling (p = 2.4e-07)
-- Fluid shear stress (p = 1.6e-05)
+**Gene-Immune Correlation**
+
+![Immune Correlation](results/publication/Fig9B_Immune_Correlation.png)
 
 ---
 
@@ -55,60 +160,20 @@ All 5 genes significantly elevated in SCI (p < 0.001).
 
 ---
 
-## 🔬 Pipeline
-
-| # | Step | Tool |
-|---|------|------|
-| 1 | Download | GEOquery |
-| 2 | Bulk processing | preprocessCore + sva::ComBat |
-| 3 | Single-cell | Seurat + scDblFinder |
-| 4 | DEG analysis | limma |
-| 5 | PCD intersection | GSVA |
-| 6 | GO/KEGG | clusterProfiler |
-| 7 | PPI network | STRING |
-| 8 | ML selection | glmnet + randomForest |
-| 9 | Immune infiltration | GSVA (ssGSEA) |
-| 10 | Correlation + GSEA | clusterProfiler |
-| 11 | Regulatory network | RegNetwork |
-| 12 | Validation | Wilcoxon |
-
----
-
 ## 📂 Repository Structure
 
     SCI-PCD-Reproduction/
     ├── R/                  # 16 analysis scripts (00-15)
-    ├── scripts/            # run_pipeline.sh
+    ├── scripts/
+    │   └── run_pipeline.sh # Full pipeline runner
     ├── results/
     │   ├── figures/        # Initial figures
-    │   ├── publication/    # 36 publication-quality figures (300 DPI)
+    │   ├── publication/    # Publication-quality figures (300 DPI)
     │   ├── tables/         # Result tables (CSV)
     │   └── models/         # Fitted models (RDS)
     ├── docs/               # Final report
+    ├── logs/               # Pipeline logs
     └── data/               # Raw + processed (gitignored)
-
----
-
-## ⚙️ Requirements
-
-- **R** >= 4.3
-- **Bioconductor:** Seurat, limma, clusterProfiler, GSVA, sva, preprocessCore
-- **CRAN:** glmnet, randomForest, pROC, GEOquery, tidyverse, pheatmap, scDblFinder, VennDiagram
-
----
-
-## 🚀 Installation
-
-    git clone https://github.com/Mukastas/SCI-PCD-Reproduction.git
-    cd SCI-PCD-Reproduction
-    source("R/00_setup.R")
-    source("R/01_download_data.R")
-
----
-
-## ▶️ Usage
-
-    bash scripts/run_pipeline.sh
 
 ---
 
@@ -123,40 +188,6 @@ All 5 genes significantly elevated in SCI (p < 0.001).
 | KEGG pathways | 32 |
 | PPI interactions | 51 |
 | Single-cell clusters | 24 |
-
----
-
-## 🎨 Publication Figures
-
-### Bulk RNA-seq
-
-![PCA + Volcano](results/publication/Fig3_AB.png)
-
-![Top 50 DEG Heatmap](results/publication/Fig3C_Heatmap_Top50DEG.png)
-
-### PCD Intersection
-
-![Venn](results/publication/Fig5_Venn_v2.png)
-
-![PCD Genes](results/publication/Fig6A_Heatmap_PCDgenes.png)
-
-### Machine Learning
-
-![ROC Curves](results/publication/Fig8D_ROC_Curves.png)
-
-![Lasso Coef](results/publication/Fig8A_LassoCoef.png)
-
-### Single-Cell Analysis
-
-![UMAP](results/publication/Fig2B_UMAP_clusters.png)
-
-![FeaturePlot](results/publication/Fig2G_FeaturePlot_5genes.png)
-
-### Immune Infiltration
-
-![Immune Boxplot](results/publication/Fig9A_Immune_Boxplot.png)
-
-![Immune Correlation](results/publication/Fig9B_Immune_Correlation.png)
 
 ---
 
@@ -195,4 +226,4 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 ---
 
-*Last updated: 2026
+*Last updated: 2026*
