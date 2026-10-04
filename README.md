@@ -19,7 +19,7 @@ Independent computational reproduction of a study investigating **Programmed Cel
 
 ## 🚀 Quick Start
 
-    git clone https://github.com/Mukastas/SCI-PCD-Reproduction.git
+    git clone https://github.com/muberrakarakaya/SCI-PCD-Reproduction.git
     cd SCI-PCD-Reproduction
 
     # Run full pipeline
