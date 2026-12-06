@@ -1,6 +1,6 @@
 # 🧬 SCI-PCD Reproduction
 
-**Reproduction of:** Wang et al. (2024) — [DOI: 10.2147/JIR.S254220](https://doi.org/10.2147/JIR.S254220)
+**Reproduction of:** Wang, Y., Zhang, Z., Gong, W., Lv, Z., Qi, J., Han, S., Liu, B., Song, A., Yang, Z., Duan, L., & Zhang, S. (2025). Analysis and validation of programmed cell death genes associated with spinal cord injury progression based on bioinformatics and machine learning. International immunopharmacology, 149, 114220. https://doi.org/10.1016/j.intimp.2025.114220
 
 [![R](https://img.shields.io/badge/R-%3E%3D%204.3-276DC3?logo=r)](https://www.r-project.org/)
 [![Bioconductor](https://img.shields.io/badge/Bioconductor-3.18+-green)](https://bioconductor.org/)
@@ -212,11 +212,11 @@ Independent computational reproduction of a study investigating **Programmed Cel
 
 ## 📚 References
 
-1. **Wang Y, et al.** (2024). *J Inflamm Res*. DOI: 10.2147/JIR.S254220
-2. **Hao Y, et al.** (2021). Seurat. *Cell*.
-3. **Ritchie ME, et al.** (2015). limma. *NAR*.
-4. **Yu G, et al.** (2012). clusterProfiler. *OMICS*.
-5. **Szklarczyk D, et al.** (2019). STRING v11. *NAR*.
+1. **Wang, Y., Zhang, Z., Gong, W., Lv, Z., Qi, J., Han, S., Liu, B., Song, A., Yang, Z., Duan, L., & Zhang, S. (2025). Analysis and validation of programmed cell death genes associated with spinal cord injury progression based on bioinformatics and machine learning. International immunopharmacology, 149, 114220. https://doi.org/10.1016/j.intimp.2025.11420
+2. **Hao, Y., Hao, S., Andersen-Nissen, E., Mauck, W.M., 3rd, Zheng, S., Butler, A., Lee, M.J., Wilk, A.J., Darby, C., Zager, M., et al. (2021). Integrated analysis of multimodal single-cell data. Cell, *184*(13), 3573–3587.e29. https://doi.org/10.1016/j.cell.2021.04.048
+3. **Ritchie, M.E., Phipson, B., Wu, D., Hu, Y., Law, C.W., Shi, W., & Smyth, G.K. (2015). limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Research, *43*(7), e47. https://doi.org/10.1093/nar/gkv007
+4. **Yu, G., Wang, L.G., Han, Y., & He, Q.Y. (2012). clusterProfiler: an R package for comparing biological themes among gene clusters. OMICS: A Journal of Integrative Biology, *16*(5), 284–287. https://doi.org/10.1089/omi.2011.0118
+5. **Szklarczyk, D., Gable, A.L., Lyon, D., Junge, A., Wyder, S., Huerta-Cepas, J., Simonovic, M., Doncheva, N.T., Morris, J.H., Bork, P., Jensen, L.J., & Mering, C.V. (2019). STRING v11: protein–protein association networks with increased coverage, supporting functional discovery in genome-wide experimental datasets. Nucleic Acids Research, *47*(D1), D607–D613. https://doi.org/10.1093/nar/gky1131
 
 ---
 
